@@ -74,6 +74,7 @@ export function TicketFormSection() {
   const searchParams = useSearchParams();
   const [ticketTypes, setTicketTypes] = useState<TicketType[]>([]);
   const qrRef = useRef<HTMLDivElement | null>(null);
+  const [ticketDetailId, setTicketDetailId] = useState<number | null>(null);
 
   const [formData, setFormData] = useState<FormData>({
     ticketType: null,
@@ -371,7 +372,8 @@ export function TicketFormSection() {
       if (!resTicket.ok) {
         alert(`Booking failed: ${dataTicket}`);
       }
-
+      console.log(dataTicket, "<<< Ticket Detail");
+      setTicketDetailId(dataTicket.id);
       insertUser++;
     }
   };
@@ -1163,7 +1165,7 @@ export function TicketFormSection() {
                           <div ref={qrRef}>
                             <QRCode
                               // value={`http://68.183.45.153:3001/checkins?tiketCode=${1}`}
-                              value={`{"ticket_detail_id": 6}`}
+                              value={`{"ticket_detail_id": ${ticketDetailId}}`}
                               size={200}
                               logoImage="/bni-asset.png"
                               logoWidth={35}
